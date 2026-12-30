@@ -1,0 +1,28 @@
+CAREPOINT INVENTORY PAGE UPDATE
+
+Updated full project package with a separate Inventory page.
+
+Files changed:
+- medicines/views.py
+- medicines/urls.py
+- templates/base.html
+- templates/medicines/inventory.html (new)
+- static/medicines/css/style.css
+
+No new database model or migration is required.
+
+Installation:
+1. Back up your current project.
+2. Copy/merge these project files into the folder containing manage.py.
+3. Keep your current .env and venv. Do not replace them.
+4. Run: python manage.py check
+5. Run: python manage.py runserver
+6. Open http://127.0.0.1:8000/inventory/
+
+The page shows active medicines, current quantity, inventory value, low-stock
+and expiry counts, recent received purchase-order items and recent sale items.
+It does not yet record manual stock-adjustment history.
+
+Validation performed during packaging: Python syntax compilation and checking
+that all named URLs used by the new template exist in the app URL configuration.
+A live Django/MySQL integration test was not run in this packaging environment.

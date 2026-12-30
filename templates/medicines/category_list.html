@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Categories | CarePoint{% endblock %}
+{% block page_heading %}Categories{% endblock %}
+{% block content %}
+<div class="page-heading-row"><div><p class="eyebrow">MANAGEMENT</p><h1>Categories</h1><p class="muted">Organize medicines into clear categories.</p></div><a class="btn btn-primary" href="{% url 'category_create' %}"><i class="bi bi-plus-lg"></i> Add category</a></div>
+<form method="get" class="filter-bar"><div class="search-field"><i class="bi bi-search"></i><input type="search" name="q" value="{{ request.GET.q }}" placeholder="Search records"></div><button class="btn btn-outline-light" type="submit">Search</button></form>
+<div class="panel"><div class="table-responsive"><table class="table app-table align-middle"><thead><tr><th>Category</th><th>Description</th><th>Created</th><th></th></tr></thead><tbody>
+{% for item in items %}<tr><td><strong>{{ item.name }}</strong></td><td>{{ item.description|default:"—"|truncatechars:80 }}</td><td>{{ item.created_at|date:"d M Y" }}</td><td class="text-end"><a class="action-link" href="{% url 'category_update' item.pk %}">Edit</a></td></tr>{% empty %}<tr><td colspan="8" class="empty-state">No records found.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

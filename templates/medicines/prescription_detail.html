@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Prescription | CarePoint{% endblock %}
+{% block page_heading %}Prescription details{% endblock %}
+{% block content %}
+<div class="page-heading-row"><div><p class="eyebrow">PATIENT CARE</p><h1>{{ prescription.patient_name }}</h1><p class="muted">Prescription dated {{ prescription.prescribed_date|date:"d M Y" }}</p></div><a class="btn btn-outline-light" href="{% url 'prescription_list' %}">Back to prescriptions</a></div>
+<div class="panel"><div class="detail-list"><div><span>Patient age</span><strong>{{ prescription.patient_age }}</strong></div><div><span>Gender</span><strong>{{ prescription.patient_gender }}</strong></div><div><span>Doctor</span><strong>{{ prescription.doctor_name }}</strong></div><div><span>Doctor contact</span><strong>{{ prescription.doctor_contact|default:"—" }}</strong></div></div><h2 class="subheading">Prescribed medicines</h2><div class="table-responsive"><table class="table app-table"><thead><tr><th>Medicine</th><th>Dosage</th><th>Frequency</th><th>Duration</th><th>Instructions</th></tr></thead><tbody>{% for item in prescription.items.all %}<tr><td>{{ item.medicine.name }}</td><td>{{ item.dosage }}</td><td>{{ item.frequency }}</td><td>{{ item.duration }}</td><td>{{ item.instructions|default:"—" }}</td></tr>{% empty %}<tr><td colspan="5" class="empty-state">No prescription items.</td></tr>{% endfor %}</tbody></table></div>{% if prescription.notes %}<h3 class="subheading">Notes</h3><p class="muted">{{ prescription.notes }}</p>{% endif %}</div>
+{% endblock %}

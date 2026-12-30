@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Sales report | CarePoint{% endblock %}
+{% block page_heading %}Sales report{% endblock %}
+{% block content %}
+<div class="page-heading-row"><div><p class="eyebrow">REPORTS</p><h1>Sales report</h1><p class="muted">Sales totals for the selected reporting period.</p></div></div>
+<div class="stats-grid"><article class="stat-card"><span>Total sales</span><strong>₹{{ total_sales|default:"0.00" }}</strong></article><article class="stat-card"><span>Transactions</span><strong>{{ sale_count|default:"0" }}</strong></article></div>
+<div class="panel"><div class="table-responsive"><table class="table app-table"><thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Payment</th><th class="text-end">Amount</th></tr></thead><tbody>{% for item in sales %}<tr><td>{{ item.invoice_number }}</td><td>{{ item.customer_name }}</td><td>{{ item.created_at|date:"d M Y" }}</td><td>{{ item.get_payment_method_display }}</td><td class="text-end">₹{{ item.total_amount }}</td></tr>{% empty %}<tr><td colspan="5" class="empty-state">No sales data available.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

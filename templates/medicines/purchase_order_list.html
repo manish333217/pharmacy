@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Purchase orders | CarePoint{% endblock %}
+{% block page_heading %}Purchase orders{% endblock %}
+{% block content %}
+<div class="page-heading-row"><div><p class="eyebrow">MANAGEMENT</p><h1>Purchase orders</h1><p class="muted">Track medicine replenishment orders from suppliers.</p></div><a class="btn btn-primary" href="{% url 'purchase_order_create' %}"><i class="bi bi-plus-lg"></i> Create order</a></div>
+<form method="get" class="filter-bar"><div class="search-field"><i class="bi bi-search"></i><input type="search" name="q" value="{{ request.GET.q }}" placeholder="Search records"></div><button class="btn btn-outline-light" type="submit">Search</button></form>
+<div class="panel"><div class="table-responsive"><table class="table app-table align-middle"><thead><tr><th>Order number</th><th>Supplier</th><th>Ordered date</th><th>Status</th><th class='text-end'>Total</th><th></th></tr></thead><tbody>
+{% for item in items %}<tr><td><strong>{{ item.order_number }}</strong></td><td>{{ item.supplier.name }}</td><td>{{ item.ordered_date|date:"d M Y" }}</td><td><span class="status-pill status-info">{{ item.get_status_display }}</span></td><td class="text-end">₹{{ item.total_amount }}</td><td class="text-end"><a class="action-link" href="{% url 'purchase_order_detail' item.pk %}">View</a></td></tr>{% empty %}<tr><td colspan="8" class="empty-state">No records found.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

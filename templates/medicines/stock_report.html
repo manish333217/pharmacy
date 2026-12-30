@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Stock report | CarePoint{% endblock %}
+{% block page_heading %}Stock report{% endblock %}
+{% block content %}
+<div class="page-heading-row"><div><p class="eyebrow">REPORTS</p><h1>Stock report</h1><p class="muted">Inventory quantities and stock valuation.</p></div></div>
+<div class="panel"><div class="table-responsive"><table class="table app-table"><thead><tr><th>Medicine</th><th>Batch</th><th>Supplier</th><th>Stock</th><th>Unit price</th><th>Stock value</th><th>Expiry</th></tr></thead><tbody>{% for item in medicines %}<tr><td>{{ item.name }}</td><td>{{ item.batch_number }}</td><td>{{ item.supplier.name }}</td><td>{{ item.stock }}</td><td>₹{{ item.price }}</td><td>₹{{ item.stock_value|default:"—" }}</td><td>{{ item.expiry_date|date:"d M Y" }}</td></tr>{% empty %}<tr><td colspan="7" class="empty-state">No stock data available.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

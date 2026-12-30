@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Invoice {{ sale.invoice_number }} | CarePoint{% endblock %}
+{% block page_heading %}Invoice details{% endblock %}
+{% block content %}
+<div class="page-heading-row no-print"><div><p class="eyebrow">SALES</p><h1>Invoice</h1><p class="muted">Review transaction details and print a customer copy.</p></div><button class="btn btn-primary" onclick="window.print()"><i class="bi bi-printer"></i> Print invoice</button></div>
+<div class="invoice-sheet"><div class="invoice-top"><div><div class="brand invoice-brand"><span class="brand-mark"><i class="bi bi-capsule"></i></span><span>Care<span class="brand-accent">Point</span></span></div><p class="muted">Pharmacy Management System</p></div><div class="invoice-number"><span>INVOICE</span><strong>{{ sale.invoice_number }}</strong><small>{{ sale.created_at|date:"d M Y, h:i A" }}</small></div></div>
+<div class="invoice-customer"><div><span>BILLED TO</span><strong>{{ sale.customer_name }}</strong><small>{{ sale.customer_phone|default:"Phone not provided" }}</small></div><div><span>PAYMENT METHOD</span><strong>{{ sale.get_payment_method_display }}</strong></div></div>
+<div class="table-responsive"><table class="table app-table"><thead><tr><th>Medicine</th><th>Quantity</th><th class="text-end">Unit price</th><th class="text-end">Total</th></tr></thead><tbody>{% for item in sale.items.all %}<tr><td>{{ item.medicine.name }}</td><td>{{ item.quantity }}</td><td class="text-end">₹{{ item.price }}</td><td class="text-end">₹{{ item.total }}</td></tr>{% empty %}<tr><td colspan="4" class="empty-state">No invoice items.</td></tr>{% endfor %}</tbody></table></div>
+<div class="invoice-total"><span>Total amount</span><strong>₹{{ sale.total_amount }}</strong></div><p class="invoice-thanks">Thank you for choosing CarePoint.</p></div>
+{% endblock %}

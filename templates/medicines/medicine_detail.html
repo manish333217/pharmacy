@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}{{ medicine.name }} | CarePoint{% endblock %}
+{% block page_heading %}Medicine details{% endblock %}
+{% block content %}
+<div class="page-heading-row"><div><p class="eyebrow">INVENTORY ITEM</p><h1>{{ medicine.name }}</h1><p class="muted">{{ medicine.generic_name|default:"No generic name recorded" }}</p></div><div class="button-row"><a class="btn btn-outline-light" href="{% url 'medicine_update' medicine.pk %}">Edit medicine</a><a class="btn btn-primary" href="{% url 'medicine_list' %}">Back to inventory</a></div></div>
+<div class="detail-grid"><section class="panel"><h2>Medicine information</h2><div class="detail-list"><div><span>Category</span><strong>{{ medicine.get_category_display }}</strong></div><div><span>Manufacturer</span><strong>{{ medicine.manufacturer }}</strong></div><div><span>Supplier</span><strong>{{ medicine.supplier }}</strong></div><div><span>Batch number</span><strong>{{ medicine.batch_number }}</strong></div><div><span>Dosage</span><strong>{{ medicine.dosage|default:"—" }}</strong></div><div><span>Expiry date</span><strong>{{ medicine.expiry_date|date:"d M Y" }}</strong></div><div><span>Unit price</span><strong>₹{{ medicine.price }}</strong></div><div><span>Available stock</span><strong>{{ medicine.stock }}</strong></div><div><span>Reorder level</span><strong>{{ medicine.reorder_level }}</strong></div></div>{% if medicine.description %}<h3 class="subheading">Description</h3><p class="muted">{{ medicine.description|linebreaksbr }}</p>{% endif %}</section></div>
+{% endblock %}

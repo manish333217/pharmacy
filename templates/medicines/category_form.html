@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}{% if object %}Edit{% else %}Add{% endif %} category | CarePoint{% endblock %}
+{% block page_heading %}category form{% endblock %}
+{% block content %}
+<div class="page-heading-row"><div><p class="eyebrow">MANAGEMENT</p><h1>Category details</h1><p class="muted">Enter the details below and save your changes.</p></div></div>
+<div class="panel form-panel"><form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+{% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+<div class="form-grid">{% for field in form %}<div class="form-field {% if field.field.widget.input_type == 'textarea' %}field-wide{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required-mark">*</span>{% endif %}</label>{{ field }}{% if field.help_text %}<small class="field-help">{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}</div>
+<div class="form-actions"><a class="btn btn-quiet" href="{{ request.META.HTTP_REFERER|default:'/' }}">Cancel</a><button class="btn btn-primary" type="submit">Save category</button></div>
+</form></div>
+{% endblock %}

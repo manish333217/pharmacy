@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}Inventory | CarePoint{% endblock %}
+{% block page_heading %}Inventory management{% endblock %}
+
+{% block content %}
+<div class="page-heading-row">
+    <div>
+        <p class="eyebrow">PHARMACY OPERATIONS</p>
+        <h1>Inventory management</h1>
+        <p class="muted">Monitor medicine quantities, batches, suppliers and expiry dates.</p>
+    </div>
+    <a href="{% url 'medicine_create' %}" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Add medicine
+    </a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon icon-blue"><i class="bi bi-capsule-pill"></i></div>
+        <span>Total medicines</span>
+        <strong>{{ total_medicines }}</strong>
+        <small>Active inventory items</small>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon icon-green"><i class="bi bi-box-seam"></i></div>
+        <span>Available units</span>
+        <strong>{{ total_units }}</strong>
+        <small>Total units currently in stock</small>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon icon-blue"><i class="bi bi-currency-rupee"></i></div>
+        <span>Stock value</span>
+        <strong>₹{{ total_stock_value|floatformat:2 }}</strong>
+        <small>Current quantity × medicine price</small>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon icon-amber"><i class="bi bi-exclamation-triangle"></i></div>
+        <span>Low stock</span>
+        <strong>{{ low_stock_count }}</strong>
+        <small>At or below reorder level</small>
+    </div>
+</div>
+
+<div class="panel mb-4">
+    <div class="panel-heading">
+        <div>
+            <h2>Inventory health</h2>
+            <p>Stock and expiry overview</p>
+        </div>
+        <a href="{% url 'alerts' %}" class="text-link">View alerts</a>
+    </div>
+    <div class="d-flex justify-content-between flex-wrap gap-4">
+        <div><span class="muted">Out of stock</span><h2>{{ out_of_stock_count }}</h2></div>
+        <div><span class="muted">Expiring within 30 days</span><h2>{{ expiring_count }}</h2></div>
+        <div><span class="muted">Expired</span><h2>{{ expired_count }}</h2></div>
+    </div>
+</div>
+
+<form method="get" class="filter-bar">
+    <div class="search-field">
+        <i class="bi bi-search"></i>
+        <input type="search" name="q" value="{{ query }}" placeholder="Search medicine, batch or supplier">
+    </div>
+    <select name="status" class="form-select" aria-label="Filter inventory status">
+        <option value="" {% if not selected_status %}selected{% endif %}>All inventory</option>
+        <option value="low" {% if selected_status == "low" %}selected{% endif %}>Low stock</option>
+        <option value="out" {% if selected_status == "out" %}selected{% endif %}>Out of stock</option>
+        <option value="expiring" {% if selected_status == "expiring" %}selected{% endif %}>Expiring soon</option>
+        <option value="expired" {% if selected_status == "expired" %}selected{% endif %}>Expired</option>
+    </select>
+    <button type="submit" class="btn btn-primary">Apply</button>
+    <a href="{% url 'inventory' %}" class="btn btn-quiet">Reset</a>
+</form>
+
+<div class="panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Medicine stock details</h2>
+            <p>Current stock, batch and supplier information</p>
+        </div>
+        <a href="{% url 'medicine_list' %}" class="text-link">Manage medicines</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table app-table align-middle">
+            <thead>
+                <tr>
+                    <th>Medicine</th><th>Batch</th><th>Supplier</th><th>Stock</th>
+                    <th>Reorder</th><th>Unit price</th><th>Stock value</th>
+                    <th>Expiry date</th><th>Status</th><th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in medicine_rows %}
+                    {% with medicine=row.medicine %}
+                    <tr>
+                        <td>
+                            <strong>{{ medicine.name }}</strong>
+                            {% if medicine.generic_name %}<small class="table-sub">{{ medicine.generic_name }}</small>{% endif %}
+                        </td>
+                        <td>{{ medicine.batch_number }}</td>
+                        <td>{{ medicine.supplier.name }}</td>
+                        <td><strong>{{ medicine.stock }}</strong></td>
+                        <td>{{ medicine.reorder_level }}</td>
+                        <td>₹{{ medicine.price|floatformat:2 }}</td>
+                        <td>₹{{ row.stock_value|floatformat:2 }}</td>
+                        <td>{{ medicine.expiry_date|date:"d M Y" }}</td>
+                        <td>
+                            {% if medicine.stock == 0 %}
+                                <span class="status-pill status-danger">Out of stock</span>
+                            {% elif medicine.stock <= medicine.reorder_level %}
+                                <span class="status-pill status-warning">Low stock</span>
+                            {% else %}
+                                <span class="status-pill status-success">In stock</span>
+                            {% endif %}
+                            {% if medicine.expiry_date < today %}
+                                <span class="status-pill status-danger mt-1">Expired</span>
+                            {% elif medicine.expiry_date <= expiry_limit %}
+                                <span class="status-pill status-warning mt-1">Expiring soon</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'medicine_detail' medicine.pk %}" class="action-link">View</a>
+                            <a href="{% url 'medicine_update' medicine.pk %}" class="action-link">Edit</a>
+                        </td>
+                    </tr>
+                    {% endwith %}
+                {% empty %}
+                    <tr><td colspan="10" class="empty-state">No inventory records found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="dashboard-grid mt-4">
+    <div class="panel">
+        <div class="panel-heading">
+            <div><h2>Recent stock received</h2><p>Purchase orders marked as received</p></div>
+            <a href="{% url 'purchase_order_list' %}" class="text-link">View orders</a>
+        </div>
+        {% for movement in recent_received %}
+            <div class="alert-item">
+                <div class="stat-icon icon-green"><i class="bi bi-box-arrow-in-down"></i></div>
+                <div>
+                    <strong>{{ movement.medicine.name }}</strong>
+                    <small>{{ movement.purchase_order.order_number }} · {{ movement.purchase_order.supplier.company }}</small>
+                    <small>Received: {{ movement.purchase_order.received_date|date:"d M Y"|default:"Date not recorded" }}</small>
+                </div>
+                <strong>+{{ movement.quantity }}</strong>
+            </div>
+        {% empty %}
+            <p class="empty-state">No received purchase orders yet.</p>
+        {% endfor %}
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <div><h2>Recent stock sold</h2><p>Medicines included in sales invoices</p></div>
+            <a href="{% url 'sales_list' %}" class="text-link">View sales</a>
+        </div>
+        {% for movement in recent_sales %}
+            <div class="alert-item">
+                <div class="stat-icon icon-blue"><i class="bi bi-cart-check"></i></div>
+                <div>
+                    <strong>{{ movement.medicine.name }}</strong>
+                    <small>Invoice: {{ movement.sale.invoice_number }}</small>
+                    <small>{{ movement.sale.created_at|date:"d M Y" }}</small>
+                </div>
+                <strong>-{{ movement.quantity }}</strong>
+            </div>
+        {% empty %}
+            <p class="empty-state">No sales records yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

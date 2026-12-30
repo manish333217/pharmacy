@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Reports | CarePoint{% endblock %}
+{% block page_heading %}Reports & analytics{% endblock %}
+{% block content %}
+<div class="page-heading-row"><div><p class="eyebrow">BUSINESS INSIGHTS</p><h1>Reports & analytics</h1><p class="muted">Review stock position and sales performance.</p></div></div>
+<div class="report-grid"><a class="report-card" href="{% url 'stock_report' %}"><span class="report-icon"><i class="bi bi-boxes"></i></span><strong>Stock report</strong><small>Current inventory, stock value and reorder levels.</small><span class="text-link">Open report <i class="bi bi-arrow-right"></i></span></a><a class="report-card" href="{% url 'sales_report' %}"><span class="report-icon"><i class="bi bi-graph-up-arrow"></i></span><strong>Sales report</strong><small>Sales totals and transaction history.</small><span class="text-link">Open report <i class="bi bi-arrow-right"></i></span></a></div>
+{% endblock %}

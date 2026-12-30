@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Sales | CarePoint{% endblock %}
+{% block page_heading %}Sales & invoices{% endblock %}
+{% block content %}
+<div class="page-heading-row"><div><p class="eyebrow">MANAGEMENT</p><h1>Sales & invoices</h1><p class="muted">Review transactions and customer invoices.</p></div><a class="btn btn-primary" href="{% url 'sale_create' %}"><i class="bi bi-plus-lg"></i> New sale</a></div>
+<form method="get" class="filter-bar"><div class="search-field"><i class="bi bi-search"></i><input type="search" name="q" value="{{ request.GET.q }}" placeholder="Search records"></div><button class="btn btn-outline-light" type="submit">Search</button></form>
+<div class="panel"><div class="table-responsive"><table class="table app-table align-middle"><thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Payment</th><th>Status</th><th class='text-end'>Total</th><th></th></tr></thead><tbody>
+{% for item in items %}<tr><td><strong>{{ item.invoice_number }}</strong></td><td>{{ item.customer_name }}</td><td>{{ item.created_at|date:"d M Y" }}</td><td>{{ item.get_payment_method_display }}</td><td><span class="status-pill status-success">{{ item.payment_status|title }}</span></td><td class="text-end">₹{{ item.total_amount }}</td><td class="text-end"><a class="action-link" href="{% url 'invoice_detail' item.pk %}">Invoice</a></td></tr>{% empty %}<tr><td colspan="8" class="empty-state">No records found.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

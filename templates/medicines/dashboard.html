@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | CarePoint{% endblock %}
+{% block page_heading %}Dashboard overview{% endblock %}
+{% block content %}
+<div class="welcome-row">
+    <div><p class="eyebrow">PHARMACY OPERATIONS</p><h1>Good day, {{ user.first_name|default:user.username }}.</h1><p class="muted">Here is your pharmacy activity at a glance.</p></div>
+    <a class="btn btn-primary" href="{% url 'medicine_create' %}"><i class="bi bi-plus-lg"></i> Add medicine</a>
+</div>
+<div class="stats-grid">
+    <article class="stat-card"><div class="stat-icon icon-blue"><i class="bi bi-capsule-pill"></i></div><span>Total medicines</span><strong>{{ total_medicines|default:"0" }}</strong><small>Active inventory items</small></article>
+    <article class="stat-card"><div class="stat-icon icon-green"><i class="bi bi-currency-rupee"></i></div><span>Today's sales</span><strong>₹{{ today_sales|default:"0.00" }}</strong><small>Sales recorded today</small></article>
+    <article class="stat-card"><div class="stat-icon icon-amber"><i class="bi bi-exclamation-triangle"></i></div><span>Low stock</span><strong>{{ low_stock_count|default:"0" }}</strong><small>Items at reorder level</small></article>
+    <article class="stat-card"><div class="stat-icon icon-red"><i class="bi bi-hourglass-split"></i></div><span>Expiring soon</span><strong>{{ expiring_count|default:"0" }}</strong><small>Within 30 days</small></article>
+</div>
+<div class="dashboard-grid">
+    <section class="panel"><div class="panel-heading"><div><h2>Recent sales</h2><p>Latest transactions</p></div><a href="{% url 'sales_list' %}" class="text-link">View all</a></div>
+        <div class="table-responsive"><table class="table app-table"><thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th class="text-end">Amount</th></tr></thead><tbody>
+        {% for sale in recent_sales %}<tr><td class="fw-semibold">{{ sale.invoice_number }}</td><td>{{ sale.customer_name }}</td><td>{{ sale.created_at|date:"d M Y" }}</td><td class="text-end">₹{{ sale.total_amount }}</td></tr>{% empty %}<tr><td colspan="4" class="empty-state">No sales recorded yet.</td></tr>{% endfor %}
+        </tbody></table></div>
+    </section>
+    <section class="panel"><div class="panel-heading"><div><h2>Inventory alerts</h2><p>Items needing attention</p></div><a href="{% url 'alerts' %}" class="text-link">View alerts</a></div>
+        {% for medicine in alert_medicines %}<div class="alert-item"><div class="alert-dot"></div><div><strong>{{ medicine.name }}</strong><small>{{ medicine.stock }} units · Expires {{ medicine.expiry_date|date:"d M Y" }}</small></div><span class="status-pill status-warning">Review</span></div>{% empty %}<div class="empty-state">No active inventory alerts.</div>{% endfor %}
+    </section>
+</div>
+{% endblock %}

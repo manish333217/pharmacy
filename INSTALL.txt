@@ -1,0 +1,18 @@
+PHARMACY MANAGEMENT SYSTEM - FULL PROJECT
+
+1. Extract this ZIP.
+2. Open PowerShell inside the extracted folder.
+3. Create and activate a virtual environment.
+4. Install requirements.txt.
+5. Create MySQL database pharmacy_db.
+6. Set DB_NAME, DB_USER, DB_PASSWORD, DB_HOST and DB_PORT environment variables.
+7. Run:
+   python manage.py check
+   python manage.py makemigrations
+   python manage.py migrate
+   python manage.py createsuperuser
+   python manage.py runserver
+
+Read README.md for the complete setup and API information.
+
+The existing HTML, CSS and JavaScript frontend files have been preserved unchanged.

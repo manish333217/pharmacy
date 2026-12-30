@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Purchase order | CarePoint{% endblock %}
+{% block page_heading %}Purchase order details{% endblock %}
+{% block content %}
+<div class="page-heading-row"><div><p class="eyebrow">PROCUREMENT</p><h1>{{ purchase_order.order_number }}</h1><p class="muted">{{ purchase_order.supplier.name }}</p></div><a class="btn btn-outline-light" href="{% url 'purchase_order_list' %}">Back to orders</a></div>
+<div class="panel"><div class="detail-list"><div><span>Supplier</span><strong>{{ purchase_order.supplier.name }}</strong></div><div><span>Order date</span><strong>{{ purchase_order.ordered_date|date:"d M Y" }}</strong></div><div><span>Status</span><strong>{{ purchase_order.get_status_display }}</strong></div><div><span>Total amount</span><strong>₹{{ purchase_order.total_amount }}</strong></div><div><span>Received date</span><strong>{{ purchase_order.received_date|date:"d M Y"|default:"—" }}</strong></div></div><h2 class="subheading">Order items</h2><div class="table-responsive"><table class="table app-table"><thead><tr><th>Medicine</th><th>Quantity</th><th>Unit price</th><th>Total</th></tr></thead><tbody>{% for item in purchase_order.items.all %}<tr><td>{{ item.medicine.name }}</td><td>{{ item.quantity }}</td><td>₹{{ item.unit_price }}</td><td>₹{{ item.total }}</td></tr>{% empty %}<tr><td colspan="4" class="empty-state">No order items.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}
